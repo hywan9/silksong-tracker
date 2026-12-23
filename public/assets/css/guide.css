@@ -58,12 +58,14 @@ h3 {
 
 .guide-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 8px 18px;
 }
 
 .guide-nav .guide-nav-link {
   color: var(--ink-2);
+  white-space: nowrap;
 }
 
 .guide-btn {
@@ -99,6 +101,12 @@ h3 {
 .guide-main h1 {
   margin: 0.6em 0 0.4em;
   font-size: 1.8rem;
+}
+
+.guide-main h1:lang(zh-CN) {
+  font-size: clamp(1.375rem, 7vw, 1.8rem);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .guide-intro {
