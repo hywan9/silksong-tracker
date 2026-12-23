@@ -1,6 +1,6 @@
 # Silksong Tracker
 
-**[View the Silksong Tracker](https://hywan9.github.io/silksong-tracker/).**
+**[Cloudflare Pages](https://hywang.dev/silksong-tracker/) | [GitHub Pages](https://hywan9.github.io/silksong-tracker/)**
 
 **Silksong Tracker** is a web-based tool that allows you to analyze and visualize your [_Hollow Knight: Silksong_](https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/) save files. It helps players explore their progress, bosses defeated, items collected, and hidden secrets.
 
@@ -26,6 +26,12 @@ Choose English or Simplified Chinese in the sidebar or guide header. The initial
 3. Click on the box that says "click to browse".
 4. Select your save file.
 5. The tracker will decode the save and display the progress by category.
+
+## Deployment
+
+Both platforms build `main` with `npm run build` and publish `dist` at `/silksong-tracker/`. GitHub Pages uses the CI workflow. In Cloudflare Pages, set the production branch to `main` and enable automatic production deployments. Keep the existing routing for the subpath on `hywang.dev`.
+
+Cloudflare Pages sets `CF_PAGES=1` automatically. Use `CF_PAGES=1 npm run build` to reproduce its URLs locally. An ordinary build uses the GitHub Pages domain. The build generates the homepage metadata, guides, sitemap and robots.txt for the selected host.
 
 ## Technical Overview
 

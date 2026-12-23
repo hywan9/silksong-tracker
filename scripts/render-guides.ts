@@ -3,11 +3,12 @@
 import { getItemArea } from "../src/analysis/areas.ts";
 import { COMPLETION_PERCENTS } from "../src/analysis/completion.ts";
 import { getAssetSrc } from "../src/asset-paths.ts";
-import { BASE_PATH, SITE_URL } from "../src/constants.ts";
+import { BASE_PATH } from "../src/constants.ts";
 import { escapeHTML, formatPercent } from "../src/strings.ts";
 import { ACT_ROMAN_NUMERALS } from "../src/types/Act.ts";
 import type { Item } from "../src/types/Item.ts";
 import type { Mode } from "../src/types/Mode.ts";
+import { SITE_URL } from "./constants.ts";
 import type { Guide } from "./guides.ts";
 import { countItems } from "./guides.ts";
 

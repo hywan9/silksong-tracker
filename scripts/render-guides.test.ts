@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { SITE_URL } from "../src/constants.ts";
+import { getSiteURL, SITE_URL } from "./constants.ts";
+
 import type { Item } from "../src/types/Item.ts";
 import type { Guide } from "./guides.ts";
 import type { RenderOptions } from "./render-guides.ts";
@@ -9,6 +10,13 @@ import {
   renderIndex,
   renderSitemap,
 } from "./render-guides.ts";
+
+test("uses the public origin and shared path for each Pages build", () => {
+  expect(getSiteURL(undefined)).toBe(
+    "https://hywan9.github.io/silksong-tracker",
+  );
+  expect(getSiteURL("1")).toBe("https://hywang.dev/silksong-tracker");
+});
 
 const ITEM = {
   act: 2,

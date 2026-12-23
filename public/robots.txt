@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://hywan9.github.io/silksong-tracker/sitemap.xml

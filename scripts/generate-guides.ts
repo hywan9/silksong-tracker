@@ -5,7 +5,7 @@ import { isDirectory, makeDirectory, readFile, writeFile } from "complete-node";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { runScript } from "./cli.ts";
-import { REPO_ROOT } from "./constants.ts";
+import { REPO_ROOT, SITE_URL } from "./constants.ts";
 import { getGuides } from "./guides.ts";
 import { renderGuide, renderIndex, renderSitemap } from "./render-guides.ts";
 
@@ -51,6 +51,10 @@ async function main() {
       renderIndex(guides, options),
     ),
     writeDistFile("sitemap.xml", renderSitemap(guides)),
+    writeDistFile(
+      "robots.txt",
+      `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+    ),
   ]);
 
   console.log(`Generated ${guides.length} guide pages.`);
