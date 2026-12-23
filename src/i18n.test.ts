@@ -24,6 +24,15 @@ describe("Simplified Chinese", () => {
       }
     }
   });
+  test("uses the same area names in filters and room descriptions", () => {
+    for (const group of CATEGORY_GROUPS) {
+      if (group.name === "scenes") {
+        for (const { label } of group.categories) {
+          expect(chinese(`Area: ${label}.`)).toContain(chinese(label));
+        }
+      }
+    }
+  });
   test("translates guide text and keeps technical room IDs", () => {
     expect(
       chinese("All 20 Mask Shards in Silksong - Locations and Checklist"),
