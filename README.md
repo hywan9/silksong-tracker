@@ -29,7 +29,14 @@ Choose English or Simplified Chinese in the sidebar or guide header. The initial
 
 ## Deployment
 
-Both platforms build `main` with `npm run build` and publish `dist` at `/silksong-tracker/`. GitHub Pages uses the CI workflow. In Cloudflare Pages, set the production branch to `main` and enable automatic production deployments. Keep the existing routing for the subpath on `hywang.dev`.
+Both platforms deploy pushes to `main` at `/silksong-tracker/`.
+
+- GitHub Pages uses the CI workflow to build and publish `dist`. On a new fork, enable workflows in the Actions tab and select GitHub Actions as the Pages source.
+- Cloudflare Pages uses `main` as its production branch with automatic deployments enabled. Set the output directory to `_site` and use the following build command to serve the tracker under the same subpath on `hywang.dev`.
+
+```sh
+npm run build && mkdir -p _site/silksong-tracker && cp -R dist/. _site/silksong-tracker/
+```
 
 Cloudflare Pages sets `CF_PAGES=1` automatically. Use `CF_PAGES=1 npm run build` to reproduce its URLs locally. An ordinary build uses the GitHub Pages domain. The build generates the homepage metadata, guides, sitemap and robots.txt for the selected host.
 
