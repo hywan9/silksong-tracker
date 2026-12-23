@@ -39,7 +39,7 @@ async function checkForIllegalCharacters() {
   for (const fileInfo of fileInfos) {
     const { fileContents, filePath } = fileInfo;
 
-    if (isASCII(fileContents)) {
+    if (filePath === "src/zh-CN.json" || isASCII(fileContents)) {
       continue;
     }
 

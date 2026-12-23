@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   actFilter: "actsDropdown",
   activeTab: "activeTab",
   areaFilter: "areaFilter",
+  language: "language",
   manualMarks: "manualCollected",
   manualMode: "manualMode",
   showOnlyMissing: "showOnlyMissing",

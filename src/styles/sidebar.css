@@ -151,3 +151,13 @@
   align-items: center;
   margin: 10px 0;
 }
+
+#language {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 8px;
+  color: var(--ink-1);
+  background: var(--bg-2);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-xs);
+}

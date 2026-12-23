@@ -1,4 +1,5 @@
 import { createElement, lazyHTMLElement } from "../app/elements.ts";
+import { translate } from "../i18n.ts";
 import { createHeadingId } from "../strings.ts";
 
 // DOM elements are mutable.
@@ -81,7 +82,7 @@ export function buildTOC(groups: readonly TocGroup[]): void {
     heading.id = createHeadingId(label, usedIds);
     usedIds.add(heading.id);
 
-    const link = createElement("a", "", label);
+    const link = createElement("a", "", translate(label));
     link.href = `#${heading.id}`;
     const listItem = createElement("li", className, link);
     entries.set(heading, {

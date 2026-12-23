@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { analyzeSaveData } from "../analysis/analyze-save.ts";
+import { translate } from "../i18n.ts";
 import { readSilksongSave } from "../save-parser.ts";
 import type { Result } from "../types/Result.ts";
 import { refreshProgress } from "./events.ts";
@@ -19,7 +20,7 @@ async function analyzeSaveFile(file: File): Promise<SaveFileResult> {
   );
   if (error !== undefined) {
     console.error(`[save] Invalid save file:\n${z.prettifyError(error)}`);
-    return { error: "Invalid or corrupted save file" };
+    return { error: translate("Invalid or corrupted save file") };
   }
 
   return {
@@ -36,7 +37,7 @@ export async function readSaveFile(file: File): Promise<SaveFileResult> {
     return await analyzeSaveFile(file);
   } catch (error) {
     console.error("[save] Failed to read the save file:", error);
-    return { error: "Error processing save file." };
+    return { error: translate("Error processing save file.") };
   }
 }
 
@@ -60,5 +61,5 @@ export function clearLoadedSave(): void {
   setLoadedSave(undefined);
   refreshProgress();
 
-  showToast("Data cleared.");
+  showToast(translate("Data cleared."));
 }

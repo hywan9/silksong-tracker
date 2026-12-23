@@ -26,6 +26,7 @@ import {
   renderVirtualBlock,
   resetVirtualBlocks,
 } from "../components/virtual-blocks.ts";
+import { translate } from "../i18n.ts";
 import type { Category } from "../types/Category.ts";
 import type { Item } from "../types/Item.ts";
 import type {
@@ -77,7 +78,10 @@ function syncGroupVisibilityAndToc() {
   for (const { heading, sections } of renderedGroups) {
     for (const { block, categorySection } of sections) {
       const { category, heading: sectionHeading, countText } = categorySection;
-      setTocEntryText(sectionHeading, `${category.label} ${countText}`);
+      setTocEntryText(
+        sectionHeading,
+        `${translate(category.label)} ${countText}`,
+      );
       setTocEntryHidden(sectionHeading, block.cardCount === 0);
     }
 
@@ -142,7 +146,7 @@ export function updateTabProgress(): void {
 
   const groups: RenderedGroup[] = [];
   for (const { categories, title } of CATEGORY_GROUPS) {
-    const heading = createElement("h2", "group-header", title);
+    const heading = createElement("h2", "group-header", translate(title));
     getAllProgressGrid().append(heading);
 
     const sections: RenderedSection[] = [];

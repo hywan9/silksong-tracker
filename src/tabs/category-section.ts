@@ -6,6 +6,7 @@ import {
 } from "../analysis/category.ts";
 import { createElement } from "../app/elements.ts";
 import { createItemCard } from "../components/item-card.ts";
+import { translate } from "../i18n.ts";
 import { formatPercent } from "../strings.ts";
 import type { Category } from "../types/Category.ts";
 
@@ -31,19 +32,30 @@ export interface CategorySection {
 /** Creates the elements of a category, without its progress and its cards. */
 export function createCategorySection(category: Category): CategorySection {
   const count = createElement("span", "category-count");
-  const heading = createElement("h3", "category-title", category.label, count);
+  const heading = createElement(
+    "h3",
+    "category-title",
+    translate(category.label),
+    count,
+  );
 
   let percent: HTMLElement | undefined;
   if (category.completionPercent !== undefined) {
     percent = createElement("span", "category-percent");
-    percent.title = "Counts towards the in-game completion percentage";
+    percent.title = translate(
+      "Counts towards the in-game completion percentage",
+    );
     heading.append(percent);
   }
 
   const section = createElement("div", "main-section-block", heading);
   if (category.description !== undefined) {
     section.append(
-      createElement("p", "category-description", category.description),
+      createElement(
+        "p",
+        "category-description",
+        translate(category.description),
+      ),
     );
   }
   const subgrid = createElement("div", "grid");

@@ -19,6 +19,7 @@ import {
 } from "../app/file-system-access.ts";
 import { clearLoadedSave, readSaveFile, showSave } from "../app/save-data.ts";
 import { showToast } from "../app/toast.ts";
+import { translate } from "../i18n.ts";
 import { hideUploadOverlay, showUploadOverlay } from "./upload-overlay.ts";
 
 const getReloadSaveButton = lazyHTMLElement("reload-save", HTMLButtonElement);
@@ -56,23 +57,39 @@ function setWatchedFile(poller: FilePoller | undefined) {
   showPermissionState(true);
 }
 
+let hasPermission = true;
+
+function showPermissionState(permitted: boolean) {
+  hasPermission = permitted;
+  refreshPermissionMessage();
+}
+
 /**
  * Shows whether the browser allows reading the watched file. Browsers only ask for permission after
  * a click, so if it is missing, a notice tells the user to click on it.
  */
-function showPermissionState(hasPermission: boolean) {
+export function refreshPermissionMessage(): void {
   const name = watchedFile?.handle.name;
   const notice = getSavePermissionNotice();
   notice.classList.toggle("hidden", name === undefined || hasPermission);
-  notice.textContent = `Your browser needs permission to read ${name ?? "the save file"} again. Click here to resume tracking.`;
+  notice.textContent = translate(
+    "Your browser needs permission to read {0} again. Click here to resume tracking.",
+    name ?? translate("the save file"),
+  );
 
   const reloadSaveButton = getReloadSaveButton();
   if (name === undefined) {
     reloadSaveButton.title = "";
   } else if (hasPermission) {
-    reloadSaveButton.title = `Reload ${name}. It also updates by itself when the game saves, while this page is open.`;
+    reloadSaveButton.title = translate(
+      "Reload {0}. It also updates by itself when the game saves, while this page is open.",
+      name,
+    );
   } else {
-    reloadSaveButton.title = `Give permission to read ${name} again.`;
+    reloadSaveButton.title = translate(
+      "Give permission to read {0} again.",
+      name,
+    );
   }
 }
 
@@ -80,7 +97,7 @@ function showPermissionState(hasPermission: boolean) {
 function watchHandle(handle: FileSystemFileHandle): FilePoller {
   const poller = new FilePoller(handle, async (file) => {
     // An invalid save is ignored, since the game may still be writing the file.
-    await showWatchedSave(poller, file, "Save file updated.");
+    await showWatchedSave(poller, file, translate("Save file updated."));
   });
   setWatchedFile(poller);
   return poller;
@@ -145,8 +162,12 @@ async function loadChosenFile(
 ): Promise<boolean> {
   const result =
     file === undefined
-      ? { error: "No file selected." }
-      : await loadSaveFile(file, "Save file loaded successfully!", isCurrent);
+      ? { error: translate("No file selected.") }
+      : await loadSaveFile(
+          file,
+          translate("Save file loaded successfully!"),
+          isCurrent,
+        );
 
   if (result === "superseded") {
     return false;
@@ -174,7 +195,9 @@ async function loadFromHandle(
     return;
   }
   if (file === undefined) {
-    showToast("The save file could not be read. Please upload it again.");
+    showToast(
+      translate("The save file could not be read. Please upload it again."),
+    );
     return;
   }
 
@@ -213,7 +236,7 @@ async function reloadSaveFile() {
   }
 
   if (!(await hasReadPermission(poller.handle, true))) {
-    showToast("Permission to read the save file was not given.");
+    showToast(translate("Permission to read the save file was not given."));
     return;
   }
 
@@ -227,11 +250,15 @@ async function reloadSaveFile() {
 
   const file = await getFile(poller.handle);
   if (file === undefined) {
-    showToast("The save file could not be read. Please try again.");
+    showToast(translate("The save file could not be read. Please try again."));
     return;
   }
 
-  const result = await showWatchedSave(poller, file, "Save file reloaded.");
+  const result = await showWatchedSave(
+    poller,
+    file,
+    translate("Save file reloaded."),
+  );
   if (typeof result === "object") {
     showToast(result.error);
   }
@@ -369,6 +396,10 @@ async function loadStoredSave(poller: FilePoller) {
 
   const file = await getFile(poller.handle);
   if (file !== undefined) {
-    await showWatchedSave(poller, file, "Loaded your last save file.");
+    await showWatchedSave(
+      poller,
+      file,
+      translate("Loaded your last save file."),
+    );
   }
 }

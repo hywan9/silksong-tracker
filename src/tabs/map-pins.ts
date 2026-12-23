@@ -8,6 +8,7 @@ import type { WorldMap } from "../asset-paths.ts";
 import { getAssetSrc, getPositionMap } from "../asset-paths.ts";
 import { showItemModal } from "../components/item-modal.ts";
 import { createMapPin } from "../components/map-pin.ts";
+import { chinese, getLanguage, translate } from "../i18n.ts";
 import { formatSlug, fuzzyMatch } from "../strings.ts";
 import type { Item } from "../types/Item.ts";
 import { getSelectedMap } from "./map-selector.ts";
@@ -26,13 +27,18 @@ const pinItems = new WeakMap<Element, Item>();
 
 /** The progress and the map that the current pins were rendered for. */
 let renderedFor:
-  | { readonly analysis: SaveAnalysis | undefined; readonly map: WorldMap }
+  | {
+      readonly analysis: SaveAnalysis | undefined;
+      readonly language: string;
+      readonly map: WorldMap;
+    }
   | undefined;
 
 /** Renders the pins again if the progress or the map changed since the last time. */
 export function updateWorldMapPins(): void {
   if (
     renderedFor === undefined
+    || renderedFor.language !== getLanguage()
     || renderedFor.analysis !== getActiveAnalysis()
     || renderedFor.map !== getSelectedMap()
   ) {
@@ -53,6 +59,7 @@ function renderWorldMapPins() {
   const selectedMap = getSelectedMap();
   renderedFor = {
     analysis,
+    language: getLanguage(),
     map: selectedMap,
   };
   const pins: HTMLImageElement[] = [];
@@ -64,7 +71,9 @@ function renderWorldMapPins() {
       || item.mapCategory === undefined
       || !activeFilters.has(item.mapCategory)
       || !matchesMode(analysis, item)
-      || (searchTerm !== "" && !fuzzyMatch(item.label, searchTerm))
+      || (searchTerm !== ""
+        && !fuzzyMatch(item.label, searchTerm)
+        && !fuzzyMatch(chinese(item.label), searchTerm))
     ) {
       continue;
     }
@@ -81,7 +90,7 @@ function renderWorldMapPins() {
   getMapSearchCount().textContent =
     searchTerm === ""
       ? ""
-      : `${matchCount} result${matchCount === 1 ? "" : "s"}`;
+      : translate(matchCount === 1 ? "{0} result" : "{0} results", matchCount);
 }
 
 function generateFilterCheckboxes(): readonly HTMLInputElement[] {

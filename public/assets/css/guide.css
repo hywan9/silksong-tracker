@@ -226,3 +226,11 @@ h3 {
 .guide-footer p {
   margin: 0 0 6px;
 }
+
+#language {
+  padding: 6px;
+  color: var(--ink-1);
+  background: var(--bg-2);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-xs);
+}

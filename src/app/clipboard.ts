@@ -1,3 +1,4 @@
+import { translate } from "../i18n.ts";
 import { runInBackground } from "./async.ts";
 import { showToast } from "./toast.ts";
 
@@ -14,7 +15,7 @@ async function writeToClipboard(text: string, successMessage: string) {
     await navigator.clipboard.writeText(text);
   } catch (error) {
     console.error("Clipboard error:", error);
-    showToast("Unable to copy to the clipboard.");
+    showToast(translate("Unable to copy to the clipboard."));
     return;
   }
 

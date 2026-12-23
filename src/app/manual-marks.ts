@@ -5,6 +5,7 @@ import {
   setManualMark,
 } from "../analysis/analyze-save.ts";
 import { migrateManualKey } from "../analysis/migrate-manual-key.ts";
+import { translate } from "../i18n.ts";
 import { refreshProgress } from "./events.ts";
 import { getLoadedSave } from "./save-store.ts";
 import { readStoredArray, writeStoredArray } from "./storage.ts";
@@ -78,7 +79,7 @@ export function clearManualItems(): void {
 export function resetManualMarks(): void {
   clearManualItems();
   refreshProgress();
-  showToast("Manual progress cleared.");
+  showToast(translate("Manual progress cleared."));
 }
 
 /**

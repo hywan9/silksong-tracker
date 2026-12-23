@@ -3,6 +3,7 @@ import { createElement, lazyHTMLElement } from "../app/elements.ts";
 import { getWorldMap } from "../app/page-elements.ts";
 import type { WorldMap } from "../asset-paths.ts";
 import { getWorldMapSrc, WORLD_MAP_NAMES, WORLD_MAPS } from "../asset-paths.ts";
+import { translate } from "../i18n.ts";
 
 const getMapSelector = lazyHTMLElement("map-select", HTMLSelectElement);
 
@@ -31,5 +32,14 @@ function showSelectedMap() {
   const selectedMap = getSelectedMap();
   const worldMap = getWorldMap();
   worldMap.src = getWorldMapSrc(selectedMap);
-  worldMap.alt = `Map of Pharloom - ${WORLD_MAPS[selectedMap].label}`;
+  refreshMapAlt();
+}
+
+export function refreshMapAlt(): void {
+  const selectedMap = getSelectedMap();
+  const worldMap = getWorldMap();
+  worldMap.alt = translate(
+    "Map of Pharloom - {0}",
+    translate(WORLD_MAPS[selectedMap].label),
+  );
 }

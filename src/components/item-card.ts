@@ -1,6 +1,7 @@
 import type { CategoryCard } from "../analysis/category.ts";
 import { createElement, createIcon } from "../app/elements.ts";
 import { getAssetSrc } from "../asset-paths.ts";
+import { translate } from "../i18n.ts";
 import { ACT_ROMAN_NUMERALS } from "../types/Act.ts";
 import type { Item } from "../types/Item.ts";
 import { markAsItemIcon } from "./icon-fallback.ts";
@@ -52,8 +53,11 @@ function createInfoButton(item: Item): HTMLButtonElement {
     createIcon("fa-circle-info"),
   );
   button.type = "button";
-  button.title = "Show details";
-  button.setAttribute("aria-label", `Show details for ${item.label}`);
+  button.title = translate("Show details");
+  button.setAttribute(
+    "aria-label",
+    translate("Show details for {0}", translate(item.label)),
+  );
   return button;
 }
 
@@ -83,7 +87,7 @@ export function createItemCard(
   const iconPath = getAssetSrc(item.icon);
   const img = createElement("img", "");
   markAsItemIcon(img);
-  img.alt = item.label;
+  img.alt = translate(item.label);
   img.loading = "lazy";
   img.decoding = "async";
   img.src = state === "locked" ? LOCKED_ICON_SRC : iconPath;
@@ -92,10 +96,10 @@ export function createItemCard(
     createElement(
       "span",
       `act-label act-${item.act}`,
-      `ACT ${ACT_ROMAN_NUMERALS[item.act]}`,
+      translate(`ACT ${ACT_ROMAN_NUMERALS[item.act]}`),
     ),
     img,
-    createElement("div", "title", item.label),
+    createElement("div", "title", translate(item.label)),
     ...createBadges(card),
   );
 
@@ -120,8 +124,8 @@ export function createItemCard(
     div.classList.add("manual-toggle");
     div.title =
       result.status === "done"
-        ? "Click to unmark"
-        : "Click to mark as collected";
+        ? translate("Click to unmark")
+        : translate("Click to mark as collected");
     div.append(createInfoButton(item));
   }
 

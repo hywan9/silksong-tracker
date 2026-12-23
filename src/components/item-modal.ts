@@ -11,6 +11,7 @@ import {
 } from "../app/elements.ts";
 import { getActiveOutOfReachKeys } from "../app/out-of-reach.ts";
 import { getAssetSrc, getPositionMap, getWorldMapSrc } from "../asset-paths.ts";
+import { getLanguage, translate } from "../i18n.ts";
 import type {
   ImageArea,
   Item,
@@ -47,8 +48,6 @@ function createItemImage(src: string, label: string) {
 
 type RoomPosition = SecretArea["positions"][number];
 
-const PLACE_LIST_FORMAT = new Intl.ListFormat("en-GB", { type: "conjunction" });
-
 /** Describes a position in a room in words, such as "top left" or "centre". */
 function describeRoomPosition({ x, y }: RoomPosition): string {
   const words: string[] = [];
@@ -63,12 +62,13 @@ function describeRoomPosition({ x, y }: RoomPosition): string {
     words.push("right");
   }
 
-  return words.length === 0 ? "centre" : words.join(" ");
+  return translate(words.length === 0 ? "centre" : words.join(" "));
 }
 
 function describeSecretArea(secret: SecretArea): string {
+  const formatter = new Intl.ListFormat(getLanguage());
   const places = new Set(secret.positions.map(describeRoomPosition));
-  return `${PLACE_LIST_FORMAT.format(places)} of the room`;
+  return translate("{0} of the room", formatter.format(places));
 }
 
 function getSecretAreas(
@@ -99,16 +99,21 @@ function createSecretAreas(item: Item): readonly HTMLElement[] {
     createElement(
       "li",
       isFound ? "secret-found" : "secret-missing",
-      `${isFound ? "\u{2713}" : "\u{2717}"} Secret area ${index + 1}: ${describeSecretArea(secret)}`,
+      `${isFound ? "\u{2713}" : "\u{2717}"} ${translate("Secret area {0}: {1}", index + 1, describeSecretArea(secret))}`,
     ),
   );
 
   return [
-    createExtra("Secret areas", `${found}/${secrets.length} revealed`),
+    createExtra(
+      translate("Secret areas"),
+      translate("{0} revealed", `${found}/${secrets.length}`),
+    ),
     createElement(
       "p",
       "secret-hint",
-      "A secret area is a part of the room hidden behind a wall that looks solid. Walk into it to reveal it.",
+      translate(
+        "A secret area is a part of the room hidden behind a wall that looks solid. Walk into it to reveal it.",
+      ),
     ),
     createElement("ul", "secret-list", ...rows),
   ];
@@ -120,7 +125,7 @@ function createRoomImage(
   src: string,
   area: ImageArea,
 ): HTMLElement {
-  const img = createImage(src, "info-room-image", item.label);
+  const img = createImage(src, "info-room-image", translate(item.label));
   markAsItemIcon(img);
 
   const markers = getSecretAreas(item).flatMap(({ found, secret }, index) =>
@@ -182,7 +187,7 @@ function createMapEmbed(mapSrc: string): HTMLElement {
   const loadingOverlay = createElement(
     "div",
     "map-loading-overlay",
-    createElement("span", "map-loading-text", "Loading map..."),
+    createElement("span", "map-loading-text", translate("Loading map...")),
   );
 
   const iframe = createElement("iframe", "info-map-embed");
@@ -215,9 +220,9 @@ export function showItemModal(item: Item): void {
     && item.iconRoomArea !== undefined
     && item.secrets !== undefined
       ? createRoomImage(item, pinIconSrc, item.iconRoomArea)
-      : createItemImage(pinIconSrc, item.label),
-    createElement("h2", "info-title", item.label),
-    createElement("p", "info-description", item.description),
+      : createItemImage(pinIconSrc, translate(item.label)),
+    createElement("h2", "info-title", translate(item.label)),
+    createElement("p", "info-description", translate(item.description)),
   ];
 
   if (item.type === "journal" && item.hornetDescription !== undefined) {
@@ -227,16 +232,20 @@ export function showItemModal(item: Item): void {
         "journal-divider",
         "divider",
       ),
-      createElement("p", "hornet-description", item.hornetDescription),
+      createElement(
+        "p",
+        "hornet-description",
+        translate(item.hornetDescription),
+      ),
     );
   }
 
   if (item.type === "level" || item.type === "quill") {
     if (item.obtain !== undefined) {
-      children.push(createExtra("Obtained", item.obtain));
+      children.push(createExtra(translate("Obtained"), translate(item.obtain)));
     }
     if (item.cost !== undefined) {
-      children.push(createExtra("Cost", item.cost));
+      children.push(createExtra(translate("Cost"), translate(item.cost)));
     }
   }
 
@@ -248,7 +257,7 @@ export function showItemModal(item: Item): void {
   );
 
   if (item.type === "flag" && item.use !== undefined) {
-    children.push(createExtra("Use", item.use));
+    children.push(createExtra(translate("Use"), translate(item.use)));
   }
 
   if (item.mapViewer !== undefined) {
@@ -263,13 +272,12 @@ export function showItemModal(item: Item): void {
     children.push(createMapEmbed(item.map));
   }
 
-  children.push(
-    createElement(
-      "div",
-      "info-link-wrapper",
-      createExternalLink(item.link, "info-link", "More info"),
-    ),
+  const link = createExternalLink(
+    item.link,
+    "info-link",
+    translate("More info"),
   );
+  children.push(createElement("div", "info-link-wrapper", link));
 
   getInfoContent().replaceChildren(getCloseInfoModalButton(), ...children);
   showModal(getInfoOverlay());

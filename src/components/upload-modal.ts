@@ -3,6 +3,7 @@ import { copyToClipboard } from "../app/clipboard.ts";
 import { getHTMLElementsOfType, lazyHTMLElement } from "../app/elements.ts";
 import { getDroppedFileHandle } from "../app/file-system-access.ts";
 import { getDropzone } from "../app/page-elements.ts";
+import { translate } from "../i18n.ts";
 import {
   loadDroppedFile,
   loadUnwatchedFile,
@@ -96,7 +97,7 @@ function initPlatformButtons() {
     button.addEventListener("click", () => {
       copyToClipboard(
         button.dataset["path"] ?? "",
-        "Path copied to clipboard!",
+        translate("Path copied to clipboard!"),
       );
     });
   }

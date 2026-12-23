@@ -3,6 +3,20 @@ import { BASE_PATH, SITE_URL } from "./src/constants.ts"; // eslint-disable-line
 
 export default defineConfig({
   base: BASE_PATH,
+  build: {
+    rolldownOptions: {
+      output: {
+        entryFileNames: (chunk) =>
+          chunk.name === "guides"
+            ? "assets/guides.js"
+            : "assets/[name]-[hash].js",
+      },
+      input: {
+        guides: "src/guide-language.ts",
+        main: "index.html",
+      },
+    },
+  },
 
   // Also replaces "%SITE_URL%" in "index.html".
   define: {

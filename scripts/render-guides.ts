@@ -87,6 +87,7 @@ function renderHead(
     <meta property="og:url" content="${url}" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="${getAssetSrc("css/guide.css")}?v=${options.cssVersion}" />
+    <script type="module" src="${BASE_PATH}/assets/guides.js"></script>
     ${scripts}
   </head>`;
 }
@@ -98,6 +99,7 @@ function renderHeader(): string {
         <span>${SITE_NAME}</span>
       </a>
       <nav class="guide-nav">
+        <select id="language" hidden></select>
         <a class="guide-nav-link" href="${BASE_PATH}${guidePath()}">All guides</a>
         <a class="guide-btn" href="${HOME_PATH}">Open the tracker</a>
       </nav>
@@ -304,7 +306,7 @@ export function renderGuide(
       </nav>
       <h1>All ${escapeHTML(guide.label)} in Hollow Knight: Silksong</h1>
       <p class="guide-intro">
-        ${escapeHTML(guide.description)} The list below has ${itemCount} entries, in the same order the tracker uses.${completionSentence}
+        <span>${escapeHTML(guide.description)}</span> <span>The list below has ${itemCount} entries, in the same order the tracker uses.</span><span>${completionSentence}</span>
       </p>
       <div class="guide-cta">
         <p>

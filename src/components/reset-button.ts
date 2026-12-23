@@ -6,6 +6,7 @@ import {
   resetManualMarks,
 } from "../app/manual-marks.ts";
 import { getLoadedSave } from "../app/save-store.ts";
+import { translate } from "../i18n.ts";
 import { clearSaveFile } from "./save-file-watcher.ts";
 
 const getResetButton = lazyHTMLElement("clear-data-btn", HTMLButtonElement);
@@ -28,7 +29,7 @@ function updateResetButton() {
   const enabled = hasSomethingToReset();
   const resetButton = getResetButton();
   resetButton.disabled = !enabled;
-  resetButton.title = enabled ? ENABLED_TITLE : DISABLED_TITLE;
+  resetButton.title = translate(enabled ? ENABLED_TITLE : DISABLED_TITLE);
 }
 
 function onClick(event: MouseEvent) {
@@ -37,7 +38,7 @@ function onClick(event: MouseEvent) {
   if (isManualMode()) {
     // eslint-disable-next-line no-alert
     const confirmed = globalThis.confirm(
-      "Unmark every item you marked by hand? This cannot be undone.",
+      translate("Unmark every item you marked by hand? This cannot be undone."),
     );
     if (confirmed) {
       resetManualMarks();

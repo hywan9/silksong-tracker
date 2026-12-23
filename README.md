@@ -1,10 +1,14 @@
 # Silksong Tracker
 
-**[View the Silksong Tracker](https://th3r3dfox.github.io/silksong-tracker/).**
+**[View the Silksong Tracker](https://hywan9.github.io/silksong-tracker/).**
 
 **Silksong Tracker** is a web-based tool that allows you to analyze and visualize your [_Hollow Knight: Silksong_](https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/) save files. It helps players explore their progress, bosses defeated, items collected, and hidden secrets.
 
 All data is processed **locally in your browser** - your save file is never uploaded or stored.
+
+## Languages
+
+Choose English or Simplified Chinese in the sidebar or guide header. The initial language follows your browser, and the site remembers your choice. Map search accepts names in either language. Untranslated descriptions and technical room names are shown in English.
 
 ## Features
 
@@ -17,7 +21,7 @@ All data is processed **locally in your browser** - your save file is never uplo
 
 ## How to Use
 
-1. Go to [the website for the tracker](https://th3r3dfox.github.io/silksong-tracker/).
+1. Go to [the website for the tracker](https://hywan9.github.io/silksong-tracker/).
 2. Click on the "Upload save" button in the top-right-hand corner.
 3. Click on the box that says "click to browse".
 4. Select your save file.

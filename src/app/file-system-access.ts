@@ -1,3 +1,4 @@
+import { translate } from "../i18n.ts";
 // Wrappers for the parts of the File System Access API (Chromium browsers only) that are not in the
 // TypeScript DOM types.
 
@@ -43,7 +44,7 @@ export async function pickSaveFileHandle(
       id: "silksong-save",
       types: [
         {
-          description: "Silksong save files",
+          description: translate("Silksong save files"),
           accept: {
             "application/json": [".json"],
             "application/octet-stream": [".dat"],

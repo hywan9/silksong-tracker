@@ -5,6 +5,7 @@ import { createElement, lazyHTMLElement } from "../app/elements.ts";
 import type { LoadedSave } from "../app/save-store.ts";
 import { getLoadedSave } from "../app/save-store.ts";
 import { showToast } from "../app/toast.ts";
+import { translate } from "../i18n.ts";
 
 const getRawSaveDataCopy = lazyHTMLElement("raw-save-data-copy");
 const getRawSaveJsonDataDownload = lazyHTMLElement(
@@ -29,7 +30,7 @@ function formatSaveData(saveData: unknown): string {
 function getFormattedSaveOrWarn(): string | undefined {
   const saveData = getLoadedSave()?.rawSave;
   if (saveData === undefined) {
-    showToast("No save loaded yet.");
+    showToast(translate("No save loaded yet."));
     return undefined;
   }
 
@@ -43,7 +44,7 @@ export function initRawSaveData(): void {
       return;
     }
 
-    copyToClipboard(json, "JSON copied to clipboard.");
+    copyToClipboard(json, translate("JSON copied to clipboard."));
   });
 
   getRawSaveJsonDataDownload().addEventListener("click", () => {
@@ -108,7 +109,7 @@ async function createEditorOrAllowRetry(): Promise<monaco.editor.IStandaloneCode
   } catch (error) {
     // Allow the next render to try again.
     editorPromise = undefined;
-    showToast("Failed to initialize the code editor.");
+    showToast(translate("Failed to initialize the code editor."));
     throw error;
   }
 }
@@ -124,6 +125,8 @@ export async function updateTabRawSaveData(): Promise<void> {
   shown = { saveData };
 
   editor.setValue(
-    saveData === undefined ? "No save file loaded." : formatSaveData(saveData),
+    saveData === undefined
+      ? translate("No save file loaded.")
+      : formatSaveData(saveData),
   );
 }
