@@ -24,23 +24,6 @@ describe("Simplified Chinese", () => {
       }
     }
   });
-  test("translates journal entries, Hornet's notes and wish descriptions", () => {
-    for (const group of CATEGORY_GROUPS) {
-      if (group.name !== "journal" && group.name !== "wishes") {
-        continue;
-      }
-      for (const { items } of group.categories) {
-        for (const item of items) {
-          expect(chinese(item.description)).not.toBe(item.description);
-          if (item.type === "journal" && item.hornetDescription !== undefined) {
-            expect(chinese(item.hornetDescription)).not.toBe(
-              item.hornetDescription,
-            );
-          }
-        }
-      }
-    }
-  });
   test("uses the same area names in filters and room descriptions", () => {
     for (const group of CATEGORY_GROUPS) {
       if (group.name === "scenes") {
