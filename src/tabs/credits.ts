@@ -46,13 +46,16 @@ const getContributorsList = lazyHTMLElement("credits-contributors");
 const getCommunityList = lazyHTMLElement("credits-community");
 
 export function initCredits(): void {
-  fillList(
-    getContributorsList(),
-    CONTRIBUTORS.map((github) => ({
+  fillList(getContributorsList(), [
+    ...CONTRIBUTORS.map((github) => ({
       github,
       name: github,
     })),
-  );
+    {
+      name: "OpenAI Codex",
+      note: "AI assistance with development, translation review and testing",
+    },
+  ]);
   fillList(getCommunityList(), COMMUNITY);
 }
 
