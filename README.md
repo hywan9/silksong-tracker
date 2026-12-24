@@ -10,7 +10,7 @@ All data is processed **locally in your browser** - your save file is never uplo
 
 Choose English or Simplified Chinese in the sidebar or guide header. The initial language follows your browser, and the site remembers your choice. Map search accepts names in either language. Untranslated descriptions and technical room names are shown in English.
 
-For Simplified Chinese names, follow the in-game text where available. References include the [community glossary checked against the game](https://github.com/Sakura-pig/Silksong-InteractiveMap-zhCN/blob/HEAD/translations/official_names.json), the [Chinese wiki](https://hkss.huijiwiki.com/) and [community save data mappings](https://github.com/nov1ce-lee/hollowKnightSaveParser). Keep names consistent across labels, descriptions and map filters.
+For Simplified Chinese names, follow the in-game text where available. Match entries by section and text ID in the [English](https://hkss.huijiwiki.com/wiki/%E6%A8%A1%E5%9D%97%3ASS%E6%96%87%E6%9C%AC/en) and [Simplified Chinese](https://hkss.huijiwiki.com/wiki/%E6%A8%A1%E5%9D%97%3ASS%E6%96%87%E6%9C%AC/zh) text modules maintained by the Hollow Knight and Silksong Chinese Wiki community. Check the context when the same English phrase has multiple translations. Other references include the [community glossary checked against the game](https://github.com/Sakura-pig/Silksong-InteractiveMap-zhCN/blob/HEAD/translations/official_names.json), the [Chinese wiki](https://hkss.huijiwiki.com/) and [community save data mappings](https://github.com/nov1ce-lee/hollowKnightSaveParser). Keep names consistent across labels, descriptions and map filters.
 
 ## Features
 
